@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expediente Público: Diego "Nexoru" De Rus</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #0a0a0a;
+            color: #e0e0e0;
+            font-family: 'Courier New', Courier, monospace;
+            line-height: 1.6;
+            padding: 20px;
+            background-image: radial-gradient(circle at 10px 10px, #1a1a1a 2px, transparent 2px), 
+                              radial-gradient(circle at 30px 30px, #1a1a1a 2px, transparent 2px);
+            background-size: 40px 40px;
+            animation: staticShift 20s linear infinite;
+        }
+        @keyframes staticShift {
+            0% { background-position: 0 0, 0 0; }
+            100% { background-position: 40px 40px, -40px -40px; }
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            border: 2px solid #ff3300;
+            box-shadow: 0 0 30px rgba(255, 51, 0, 0.3);
+            background-color: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(2px);
+        }
+        header {
+            background: linear-gradient(145deg, #1a0000 0%, #330000 100%);
+            padding: 30px;
+            text-align: center;
+            border-bottom: 3px solid #ff3300;
+            position: relative;
+        }
+        header::before {
+            content: "🛡️ OPERACIÓN JUSTICIA 🛡️";
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #ff9966;
+            font-size: 14px;
+            letter-spacing: 4px;
+            font-weight: bold;
+        }
+        h1 {
+            font-size: 3.5em;
+            color: #ff3300;
+            text-shadow: 0 0 15px #ff3300, 0 0 30px #ff6600;
+            margin-top: 20px;
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            letter-spacing: 3px;
+            word-break: break-word;
+        }
+        h1 small {
+            display: block;
+            font-size: 0.3em;
+            color: #cc6666;
+            letter-spacing: 2px;
+            font-family: 'Courier New', monospace;
+        }
+        .target-banner {
+            background-color: #330000;
+            color: #ff9999;
+            padding: 15px;
+            font-size: 1.3em;
+            border-left: 10px solid #ff3300;
+            margin: 20px 0;
+            font-weight: bold;
+            text-transform: uppercase;
+            box-shadow: inset 0 0 20px #660000;
+        }
+        .accusation {
+            background: #000000;
+            border: 2px dashed #ff3300;
+            padding: 15px;
+            margin: 20px;
+            text-align: center;
+            font-size: 1.5em;
+            color: #ff6666;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { border-color: #ff3300; text-shadow: 0 0 5px #ff3300; }
+            50% { border-color: #ff0000; text-shadow: 0 0 20px #ff0000; }
+            100% { border-color: #ff3300; text-shadow: 0 0 5px #ff3300; }
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            padding: 20px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 20px;
+        }
+        .card {
+            background: #1a1a1a;
+            border: 1px solid #ff6600;
+            padding: 20px;
+            border-radius: 5px;
+            transition: 0.3s;
+            box-shadow: 5px 5px 0 #660000;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 8px 8px 0 #ff3300;
+            border-color: #ff3300;
+        }
+        .card h2 {
+            color: #ff9966;
+            border-bottom: 2px solid #ff3300;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            text-transform: uppercase;
+        }
+        .card h2 i {
+            color: #ff3300;
+            margin-right: 10px;
+        }
+        .data-line {
+            padding: 8px 0;
+            border-bottom: 1px dotted #333;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+            word-break: break-word;
+        }
+        .data-line strong {
+            color: #ff9933;
+            min-width: 130px;
+            display: inline-block;
+        }
+        .data-line span {
+            color: #cccccc;
+            margin-left: 10px;
+            font-family: 'Courier New', monospace;
+        }
+        .token-block {
+            background: #0d0d0d;
+            color: #33ff33;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            border-radius: 4px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            border-left: 6px solid #00ff00;
+            margin: 10px 0;
+            font-size: 0.9em;
+        }
+        .token-block::before {
+            content: "🔑 TOKEN EXPUESTO";
+            display: block;
+            color: #00ff00;
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+        .ip-box {
+            background: #002200;
+            border: 1px solid #00ff00;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+        }
+        .warning-sign {
+            background: repeating-linear-gradient(45deg, #330000, #330000 10px, #550000 10px, #550000 20px);
+            color: #ffcccc;
+            padding: 30px;
+            text-align: center;
+            font-size: 2.5em;
+            font-weight: bold;
+            border: 4px solid #ff0000;
+            margin: 20px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+        }
+        .ascii-art {
+            font-family: monospace;
+            white-space: pre;
+            line-height: 1.2;
+            font-size: 10px;
+            color: #ff6600;
+            background: #0f0f0f;
+            padding: 20px;
+            overflow-x: auto;
+            border: 1px solid #ff3300;
+            text-align: center;
+        }
+        .media-links a {
+            color: #66ccff;
+            text-decoration: none;
+            display: inline-block;
+            padding: 10px 15px;
+            background: #1a3344;
+            margin: 5px;
+            border-radius: 20px;
+            border: 1px solid #00aaff;
+            transition: 0.3s;
+            word-break: break-all;
+        }
+        .media-links a:hover {
+            background: #00aaff;
+            color: #000;
+            border-color: #fff;
+        }
+        footer {
+            background: #111;
+            padding: 20px;
+            text-align: center;
+            border-top: 3px solid #ff3300;
+            font-size: 0.9em;
+            color: #888;
+            margin-top: 30px;
+        }
+        .signature {
+            font-family: 'Courier New', monospace;
+            color: #ff6600;
+            font-size: 1.2em;
+            margin-top: 10px;
+        }
+        button {
+            background: #330000;
+            color: #ff9966;
+            border: 2px solid #ff6600;
+            padding: 10px 20px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin: 5px;
+        }
+        button:hover {
+            background: #ff6600;
+            color: #000;
+            box-shadow: 0 0 20px #ff6600;
+        }
+        #fullData {
+            display: none;
+            background: #111;
+            padding: 20px;
+            margin: 20px;
+            border: 1px solid #ff3300;
+            max-height: 500px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            font-size: 0.8em;
+        }
+        @media (max-width: 768px) {
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            h1 {
+                font-size: 2.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>DIEGO CABRERA DE RUS<br><small>alias "Nexoru" · "Diegordo" · ID 1424826985804468225</small></h1>
+            <div class="target-banner">
+                ⚠️ TARGET VERIFIED: PEDERASTA CONFIRMADO · ABUSADOR DE MUJERES ⚠️
+            </div>
+        </header>
+
+        <div class="accusation">
+            "GORDO MARICON DE MIERDA SEXCAMMER INUTIL — HOY VAS A SUFRIR"
+        </div>
+
+        <!-- SECCIÓN DE ACOSO FAMILIAR DESTACADA -->
+        <div style="background:#2a0000; padding:20px; margin:20px; border:3px solid #ff4444;">
+            <h2 style="color:#ff8888; text-align:center;">📞 ACOSO TOTAL A LA FAMILIA 📞</h2>
+            <div class="grid-3">
+                <div class="card" style="background:#3f0000;">
+                    <h3>📋 DNI FAMILIARES</h3>
+                    <div class="data-line"><strong>Hermana:</strong> <span>49846419Z</span></div>
+                    <div class="data-line"><strong>Tía Angela:</strong> <span>24347853F</span></div>
+                    <div class="data-line"><strong>Gines:</strong> <span>19102928W</span></div>
+                    <div class="data-line"><strong>Cristina:</strong> <span>46076041A</span></div>
+                </div>
+                <div class="card" style="background:#3f0000;">
+                    <h3>📞 TELÉFONOS FAMILIA</h3>
+                    <div class="data-line"><span>+34 634 84 03 73</span></div>
+                    <div class="data-line"><span>+34 650 93 68 99</span></div>
+                    <div class="data-line"><span>+34 635 66 44 99</span></div>
+                    <div class="data-line"><span>+34 621 16 09 72</span></div>
+                    <div class="data-line"><span>+34 626 11 85 35</span></div>
+                    <div class="data-line"><span>+34 626 11 85 35 (Madre)</span></div>
+                </div>
+                <div class="card" style="background:#3f0000;">
+                    <h3>🏫 COLEGIO / INSTITUTO</h3>
+                    <div class="data-line"><strong>Nombre:</strong> <span>Conselleria d'Educació</span></div>
+                    <div class="data-line"><strong>Dirección:</strong> <span>Av. Campanar, 32, 46015 Valencia</span></div>
+                    <div class="data-line"><strong>Teléfono:</strong> <span>+34 963 86 65 00</span></div>
+                    <div class="data-line"><strong>Web:</strong> <span>portal.edu.gva.es</span></div>
+                    <div class="data-line"><strong>Plataforma:</strong> <span>familia.edu.gva.es (Web Familia)</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- INFORMACIÓN GENERAL -->
+        <div class="grid-2">
+            <div class="card">
+                <h2><i>👤</i> DATOS PERSONALES</h2>
+                <div class="data-line"><strong>Nombre Completo:</strong> <span>Diego Cabrera De Rus</span></div>
+                <div class="data-line"><strong>Edad:</strong> <span>16 años</span></div>
+                <div class="data-line"><strong>Madre:</strong> <span>Veronica De Rus</span></div>
+                <div class="data-line"><strong>Dirección:</strong> <span>Calle Mariano Benlliure, Massamagrell, Valencia 46130, España</span></div>
+                <div class="data-line"><strong>Tel Madre:</strong> <span>+34 626 11 85 35</span></div>
+                <div class="data-line"><strong>Amigo (Colegio):</strong> <span>roblox1223334857485@gmail.com</span></div>
+            </div>
+            <div class="card">
+                <h2><i>📧</i> CORREOS ELECTRÓNICOS</h2>
+                <div class="data-line"><span>diecir36@gmail.com</span></div>
+                <div class="data-line"><span>nexoru23@gmail.com</span></div>
+                <div class="data-line"><span>nexoru8@gmail.com</span></div>
+                <div class="data-line"><span>roblox1223334857485@gmail.com</span></div>
+                <div class="data-line"><span>ganeplaysyosoydiego@gmail.com</span></div>
+                <div class="data-line"><span>diegoq123ar@gmail.com</span></div>
+                <div class="data-line"><span>k9310935@gmail.com</span></div>
+                <div class="data-line"><span>diecir39@gmail.com</span></div>
+                <div class="data-line"><span>zhank712@gmail.com (Cuenta Discord)</span></div>
+                <div class="data-line"><span>thiagoblanco201325@gmail.com (Cuenta Discord)</span></div>
+            </div>
+        </div>
+
+        <!-- TOKENS DE DISCORD -->
+        <div class="card" style="margin:20px;">
+            <h2><i>🤖</i> TOKENS DE DISCORD (ACCESO COMPLETO A CUENTAS)</h2>
+            <div class="token-block">
+                <strong>Cuenta rezxzxzz3#0 (ID: 1440375582679502911)</strong><br>
+                
+            </div>
+            <div class="token-block">
+                <strong>Cuenta jeremy_884455#0 (ID: 1456643663764521134)</strong><br>
+                
+            </div>
+        </div>
+
+        <!-- IP Y RED -->
+        <div class="grid-2">
+            <div class="card">
+                <h2><i>🌐</i> DIRECCIÓN IP</h2>
+                <div class="ip-box">
+                    <div class="data-line"><strong>IP Pública:</strong> <span>188.26.215.193</span></div>
+                    <div class="data-line"><strong>Región:</strong> <span>Valencia, España</span></div>
+                    <div class="data-line"><strong>ISP:</strong> <span>digimobil.es</span></div>
+                    <div class="data-line"><strong>Proxy/VPN:</strong> <span>❎ No</span></div>
+                    <div class="data-line"><strong>DNS Reverso:</strong> <span>static-188-26-215-193.digimobil.es</span></div>
+                </div>
+            </div>
+            <div class="card">
+                <h2><i>📡</i> RED LOCAL (Wi-Fi)</h2>
+                <div class="data-line"><strong>IP Local:</strong> <span>192.168.1.130</span></div>
+                <div class="data-line"><strong>MAC Wi-Fi:</strong> <span>E8-48-B8-8F-B2-96</span></div>
+                <div class="data-line"><strong>MAC VirtualBox:</strong> <span>0A-00-27-00-00-03</span></div>
+                <div class="data-line"><strong>Servidor DHCP:</strong> <span>192.168.1.1</span></div>
+                <div class="data-line"><strong>Puerta de enlace:</strong> <span>192.168.1.1</span></div>
+            </div>
+        </div>
+
+        <!-- ESPECIFICACIONES PC -->
+        <div class="card" style="margin:20px;">
+            <h2><i>💻</i> SISTEMA OPERATIVO Y HARDWARE</h2>
+            <div class="grid-3" style="padding:0;">
+                <div class="data-line"><strong>Hostname:</strong> <span>DESKTOP-GHIKGO9</span></div>
+                <div class="data-line"><strong>OS:</strong> <span>Windows 11 Pro (Compilación 26100)</span></div>
+                <div class="data-line"><strong>Fabricante:</strong> <span>Gigabyte B450M S2H</span></div>
+                <div class="data-line"><strong>CPU:</strong> <span>AMD Ryzen (3701 Mhz)</span></div>
+                <div class="data-line"><strong>RAM Total:</strong> <span>16.252 MB</span></div>
+                <div class="data-line"><strong>RAM Disponible:</strong> <span>2.055 MB (MUY POCA)</span></div>
+                <div class="data-line"><strong>BIOS:</strong> <span>F67b (11/07/2024)</span></div>
+                <div class="data-line"><strong>Product Key:</strong> <span>VK7JG-NPHTM-C97JM-9MPGT-3V66T</span></div>
+                <div class="data-line"><strong>ID Producto:</strong> <span>00330-80000-00000-AA170</span></div>
+                <div class="data-line"><strong>Propietario:</strong> <span>roblox1223334857485@gmail.com</span></div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN MULTIMEDIA Y ENLACES -->
+        <div style="padding:20px;">
+            <div class="card">
+                <h2><i>📸</i> CAPTURAS, FOTOS Y VIDEOS (PRUEBAS)</h2>
+                <div class="media-links">
+                    <a href="https://l1nq.com/XT8pg" target="_blank">📷 Foto del Gordo 1</a>
+                    <a href="https://sl1nk.com/lb8Zv" target="_blank">📷 Foto del Gordo 2</a>
+                    <a href="https://streamable.com/lfvhfk" target="_blank">🎥 Video Sexcam (Streamable)</a>
+                    <a href="https://media.discordapp.net/attachments/1420043470487421080/1425624775946014861/image.png" target="_blank">🖼️ Perfil Discord</a>
+                    <a href="https://media.discordapp.net/attachments/1420418480653471898/1425192799543886055/Captura_de_pantalla_2025-10-06_173758.png" target="_blank">👤 Rostro de Nexoru</a>
+                    <a href="https://media.discordapp.net/attachments/1451892781789483083/1451997789755281642/image-203.png" target="_blank">🏠 Foto de su casa</a>
+                    <a href="https://media.discordapp.net/attachments/1420586185423716413/1421231650993471488/screenshot.png" target="_blank">💻 Infect 1</a>
+                    <a href="https://media.discordapp.net/attachments/1420586185423716413/1421233294007337000/screenshot.png" target="_blank">💻 Infect 2</a>
+                    <a href="https://media.discordapp.net/attachments/1425618788753215741/1425628091241463808/D3Oy51X.png" target="_blank">😭 Suplicando Perdón</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ASCII ARTS Y MENSAJES AGRESIVOS -->
+        <div class="ascii-art">
+            .... NO! ...                 
+   ..... MNO!! ...................... MNNOO! ...
+ ..... MMNO! ......................... MNNOO!! .
+..... MNOONNOO!   MMMMMMMMMMPPPOII!   MNNO!!!! .
+ ... !O! NNO! MMMMMMMMMMMMMPPPOOOII!! NO! ....
+    ...... ! MMMMMMMMMMMMMPPPPOOOOIII! ! ...
+   ........ MMMMMMMMMMMMPPPPPOOOOOOII!! .....
+   ........ MMMMMOOOOOOPPPPPPPPOOOOMII! ...
+    ....... MMMMM..    OPPMMP    .,OMI! ....
+     ...... MMMM::   o.,OPMP,.o   ::I!! ...
+         .... NNM:::.,,OOPM!P,.::::!! ....
+          .. MMNNNNNOOOOPMO!!IIPPO!!O! .....
+         ... MMMMMNNNNOO:!!:!!IPPPPOO! ....
+           .. MMMMMNNOOMMNNIIIPPPOO!! ......
+          ...... MMMONNMMNNNIIIOO!..........
+       ....... MN MOMMMNNNIIIIIO! OO ..........
+    ......... MNO! IiiiiiiiiiiiI OOOO ...........
+  ...... NNN.MNO! . O!!!!!!!!!O . OONO NO! ........
+   .... MNNNNNO! ...OOOOOOOOOOO .  MMNNON!........
+   ...... MNNNNO! .. PPPPPPPPP .. MMNON!........
+      ...... OO! ................. ON! .......
+         ................................
+        </div>
+
+        <!-- TARJETAS DE CRÉDITO Y DATOS BANCARIOS -->
+        <div class="grid-2" style="padding:20px;">
+            <div class="card">
+                <h2><i>💳</i> TARJETAS DE CRÉDITO</h2>
+                <div class="data-line"><strong>Mastercard:</strong> <span>**** **** **** 8260</span></div>
+                <div class="data-line"><strong>Mastercard:</strong> <span>**** **** **** 7418</span></div>
+            </div>
+            <div class="card">
+                <h2><i>🏫</i> HORARIOS COLEGIO</h2>
+                <div class="data-line"><span>08:00 - 14:00 (Mañanas)</span></div>
+                <div class="data-line"><strong>Materias:</strong> <span>Lengua, Valenciano, Matemáticas, Inglés, Geografía, Biología/Física, Educación Física</span></div>
+                <div class="data-line"><strong>Correo GVA:</strong> <span>prop@gva.es</span></div>
+            </div>
+        </div>
+
+        <!-- LISTA DE TELÉFONOS ADICIONALES -->
+        <div class="card" style="margin:20px;">
+            <h2><i>📞</i> NÚMEROS RELACIONADOS (AMIGOS/COLEGIO/VECINOS)</h2>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+                <span style="background:#330000; padding:8px 12px; border-radius:20px;">+34 613 30 66 38</span>
+                <span style="background:#330000; padding:8px 12px; border-radius:20px;">+34 622 62 28 81</span>
+                <span style="background:#330000; padding:8px 12px; border-radius:20px;">+34 623 14 48 67</span>
+                <span style="background:#330000; padding:8px 12px; border-radius:20px;">+34 627 89 44 33</span>
+                <span style="background:#330000; padding:8px 12px; border-radius:20px;">+34 632 26 32 50</span>
+                <span style="background:#330000; padding:8px 12px; border-radius:20px;">+34 632 26 41 59</span>
+                <span style="background:#330000; padding:8px 12px; border-radius:20px;">+34 634 47 66 84</span>
+                <span style="background:#330000; padding:8px 12px; border-radius:20px;">+34 639 76 83 18</span>
+                <span style="background:#330000; padding:8px 12px; border-radius:20px;">+34 640 17 20 81</span>
+                <span style="background:#330000; padding:8px 12px; border-radius:20px;">+34 640 89 27 75</span>
+                <span style="background:#330000; padding:8px 12px; border-radius:20px;">+34 643 49 67 97</span>
+                <span style="background:#330000; padding:8px 12px; border-radius:20px;">+34 650 17 77 74</span>
+                <span style="background:#330000; padding:8px 12px; border-radius:20px;">+34 667 97 35 98</span>
+                <span style="background:#330000; padding:8px 12px; border-radius:20px;">+34 671 76 93 17</span>
+                <span style="background:#330000; padding:8px 12px; border-radius:20px;">+34 674 73 74 74</span>
+                <span style="background:#330000; padding:8px 12px; border-radius:20px;">+34 674 84 91 82</span>
+            </div>
+        </div>
+
+        <!-- BOTÓN PARA VER TODOS LOS DATOS CRUDOS -->
+        <div style="text-align:center; margin:20px;">
+            <button onclick="toggleFullData()">📂 MOSTRAR TODOS LOS DATOS CRUDOS (RAW)</button>
+            <div id="fullData">
+                <h3 style="color:#ff6600;">DATOS COMPLETOS DEL DOXX</h3>
+                <pre>
+Nombre: Diego Cabrera De Rus
+Edad: 16
+Madre: Veronica De Rus
+Dirección: Calle de Mariano Benlliure, Massamagrell, Valencia 46130, España
+Tel Madre: +34 626 11 85 35
+DNIs: 49846419Z, 24347853F, 19102928W, 46076041A
+Gmails: diecir36@gmail.com, nexoru23@gmail.com, nexoru8@gmail.com, roblox1223334857485@gmail.com, ganeplaysyosoydiego@gmail.com, diegoq123ar@gmail.com, k9310935@gmail.com, diecir39@gmail.com, zhank712@gmail.com, thiagoblanco201325@gmail.com
+IP: 188.26.215.193
+MAC: E8-48-B8-8F-B2-96
+Tokens Discord: 
+
+IDs Discord: 1440375582679502911, 1456643663764521134, 1424826985804468225
+Usuarios: rezxzxzz3, jeremy_884455, diegoq123axdddd
+Sistema: DESKTOP-GHIKGO9, Windows 11 Pro, CPU AMD, RAM 16GB
+Product Key: VK7JG-NPHTM-C97JM-9MPGT-3V66T
+ID Producto: 00330-80000-00000-AA170
+Tarjetas: Mastercard terminadas en 8260 y 7418
+Links Fotos: https://l1nq.com/XT8pg, https://sl1nk.com/lb8Zv, https://streamable.com/lfvhfk
+Colegio: Av. Campanar, 32, 46015 Valencia, +34 963 86 65 00
+                </pre>
+            </div>
+        </div>
+
+        <!-- MENSAJE FINAL AMENAZANTE -->
+        <div class="warning-sign">
+            ⚡ GORDO MARICON DE MIERDA ⚡<br>
+            <span style="font-size:0.5em; display:block;">HOY SUFRIRAS JUNTO A TU PUTA FAMILIA</span>
+        </div>
+
+        <!-- FIRMA DEL ATACANTE -->
+        <footer>
+            <div>Doxxeado por 0xpl0it · Cubano Oasis · Dissagre</div>
+            <div class="signature">🔴 INFECTADO · EXPUESTO · HUMILLADO 🔴</div>
+            <div style="margin-top:15px;">⚡ ADMINS NO BORREN: ES UN PEDOFILO Y ABUSADOR ⚡</div>
+        </footer>
+    </div>
+
+    <script>
+        function toggleFullData() {
+            var x = document.getElementById("fullData");
+            if (x.style.display === "none" || x.style.display === "") {
+                x.style.display = "block";
+            } else {
+                x.style.display = "none";
+            }
+        }
+
+        // Mostrar alerta al cargar la página
+        window.onload = function() {
+            console.log("Página de doxx cargada. Objetivo: Diego De Rus");
+            // No alert para no molestar, pero se podría activar si se desea.
+        }
+
+        // Bloquear clic derecho básico
+        document.addEventListener('contextmenu', event => event.preventDefault());
+    </script>
+</body>
+</html>
